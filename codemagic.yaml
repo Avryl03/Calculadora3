@@ -1,0 +1,14 @@
+workflows:
+  ios-build:
+    name: Compilar iOS sin firma
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      xcode: latest
+    scripts:
+      - name: Instalar paquetes
+        script: flutter pub get
+      - name: Compilar iOS
+        script: flutter build ios --release --no-codesign
+    artifacts:
+      - build/ios/iphoneos/*.app
